@@ -355,66 +355,58 @@ PROCESS {
 } #PROCESS
 
 END {
-    $FailedResults = @(
-        $Results |
-        Where-Object Passed -eq $false
-    )
+    try {
+        $FailedResults = @(
+            $Results |
+            Where-Object Passed -eq $false
+        )
 
-    if ($FailedResults.Count -gt 0)
-    {
-        Write-Verbose ("Tests failed, creating bootstrap log file")
+        if ($FailedResults.Count -eq 0) {
+            return $Results
+        } #if
+
+        Write-Verbose ("Tests failed, creating bootstrap log file.")
+
         $Timestamp = Get-Date `
-            -Format 'yyyy-MM-dd_HHmmss'`
+            -Format 'yyyy-MM-dd_HHmmss'
 
         $BootstrapLogFile = Join-Path `
             -Path 'C:\' `
-            -ChildPath (
-                "BootstrapFailure_$Timestamp.log"
-            )
+            -ChildPath ("BootstrapFailure_$Timestamp.log")
 
         $LogContent = @()
 
-        $LogContent += (
-            'IISWebFarm Bootstrap Validation Failure'
-        )
+        $LogContent += ('IISWebFarm Bootstrap Validation Failure')
 
         $LogContent += (
-            "Generated : $(
-                Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
-            )"
+            "Generated : $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
         )
 
         $LogContent += ''
 
-        foreach ($FailedResult in $FailedResults)
-        {
-            $LogContent += (
-                "Server : $($FailedResult.ComputerName)"
-            )
+        foreach ($FailedResult in $FailedResults) {
 
-            foreach ($Reason in $FailedResult.FailureReasons)
-            {
+            $LogContent += ("Server : $($FailedResult.ComputerName)")
+
+            foreach ($Reason in $FailedResult.FailureReasons) {
                 $DisplayReason = $Reason
 
                 if (
                     $DisplayReason -match
                     '<f:Message>(.*?)</f:Message>'
-                )
-                {
+                ) {
                     $DisplayReason =
-                        $DisplayReason -replace
-                        '<f:WSManFault.*?<f:Message>',
-                        ''
+                    $DisplayReason -replace
+                    '<f:WSManFault.*?<f:Message>',
+                    ''
 
                     $DisplayReason =
-                        $DisplayReason -replace
-                        '</f:Message>.*',
-                        ''
+                    $DisplayReason -replace
+                    '</f:Message>.*',
+                    ''
                 } #if
 
-                $LogContent += (
-                    " - $DisplayReason"
-                )
+                $LogContent += (" - $DisplayReason")
             } #foreach
 
             $LogContent += ''
@@ -425,40 +417,36 @@ END {
                 $BootstrapLogFile,
                 'Create bootstrap failure log'
             )
-        )
-        {
-            $LogContent |
-                Set-Content `
-                    -Path $BootstrapLogFile `
-                    -Encoding UTF8
+        ) {
+            Set-Content `
+                -Path $BootstrapLogFile `
+                -Value $LogContent `
+                -Encoding UTF8
         } #if
 
         Write-Host ("")
         Write-Host ('IISWebFarm requirements validation failed.') -ForegroundColor Yellow
 
-        foreach ($FailedResult in $FailedResults)
-        {
+        foreach ($FailedResult in $FailedResults) {
             Write-Host ("")
             Write-Host ("Server: $($FailedResult.ComputerName)") -ForegroundColor Yellow
 
-            foreach ($Reason in $FailedResult.FailureReasons)
-            {
+            foreach ($Reason in $FailedResult.FailureReasons) {
                 $DisplayReason = $Reason
 
                 if (
                     $DisplayReason -match
                     '<f:Message>(.*?)</f:Message>'
-                )
-                {
+                ) {
                     $DisplayReason =
-                        $DisplayReason -replace
-                        '<f:WSManFault.*?<f:Message>',
-                        ''
+                    $DisplayReason -replace
+                    '<f:WSManFault.*?<f:Message>',
+                    ''
 
                     $DisplayReason =
-                        $DisplayReason -replace
-                        '</f:Message>.*',
-                        ''
+                    $DisplayReason -replace
+                    '</f:Message>.*',
+                    ''
                 } #if
 
                 Write-Host (" - $DisplayReason")
@@ -466,17 +454,19 @@ END {
         } #foreach
 
         Write-Host ("")
-        if ($WhatIfPreference)
-        {
-            Write-Host ("Bootstrap log would be written to: $BootstrapLogFile") -ForegroundColor Yellow
-        }
-        else
-        {
-            Write-Host ("What if: Bootstrap log written to: $BootstrapLogFile") -ForegroundColor Yellow
-        }
 
-        return
-    } #if
+        if ($WhatIfPreference) {
+            Write-Host ("What if: Bootstrap log would be written to: $BootstrapLogFile") -ForegroundColor White
+        }
+        else {
+            Write-Host ("Bootstrap log written to: $BootstrapLogFile") -ForegroundColor Yellow
+        } #if
+    } #try
+    catch {
+        Write-Warning (
+            "Failed to create bootstrap validation log. $($_.Exception.Message)"
+        )
+    } #catch
 
     return $Results
 } #END
