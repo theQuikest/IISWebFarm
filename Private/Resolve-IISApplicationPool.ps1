@@ -73,8 +73,16 @@ Last Updated: 2026-12-01
 
             $Result.State = $ApplicationPool.State
 
-            $Result.ManagedRuntimeVersion = $ApplicationPool.ManagedRuntimeVersion
-
+            # Normalize managed runtime version.
+            if (
+                [string]::IsNullOrWhiteSpace($ApplicationPool.ManagedRuntimeVersion)
+            ) {
+                $Result.ManagedRuntimeVersion = 'No Managed Code'
+            }
+            else {
+                $Result.ManagedRuntimeVersion = $ApplicationPool.ManagedRuntimeVersion
+            } #if
+            
             $Result.ManagedPipelineMode = $ApplicationPool.ManagedPipelineMode
 
             $Result.StartMode = $ApplicationPool.StartMode
