@@ -244,13 +244,21 @@
 
 ### HTTPS Validation
 
-⏳ Test-HttpsBinding
+✅ HttpsBindingResult
 
-⏳ Pester tests
+✅ Get-CertificateDnsName
+
+✅ Test-CertificateDnsName
+
+✅ Test-HttpsBinding
+
+✅ Pester tests
 
 ---
 
 ### Website Validation
+
+✅ WebsiteValidationResuly
 
 ⏳ Test-WebsiteConfiguration
 
