@@ -234,9 +234,11 @@
 
 ### DNS Validation
 
-⏳ Test-DnsBinding
+✅ DnsBindingResult
 
-⏳ Pester tests
+✅ Test-DnsBinding
+
+✅ Pester tests
 
 ---
 
