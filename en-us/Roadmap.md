@@ -224,11 +224,11 @@
 
 ### Health Validation
 
-⏳ HealthProbeResult
+✅ HealthProbeResult
 
-⏳ Test-HealthProbe
+✅ Test-HealthProbe
 
-⏳ Pester tests
+✅ Pester tests
 
 ---
 
