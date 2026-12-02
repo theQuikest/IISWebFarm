@@ -19,6 +19,11 @@ class IISWebsiteBinding {
 
     [int]$SslFlags
 
+    # Convert object to string.
+    [string] ToString() {
+        return $this.BindingInformation
+    } #ToString
+    
     # Initialize IIS website binding.
     IISWebsiteBinding() {
     } #constructor

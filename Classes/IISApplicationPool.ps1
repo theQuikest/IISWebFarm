@@ -13,6 +13,11 @@ class IISApplicationPool {
 
     [bool]$AutoStart
 
+    # Convert object to string.
+    [string] ToString() {
+        return $this.ApplicationPoolName
+    } #ToString
+    
     # Initialize IIS application pool.
     IISApplicationPool() {
     } #constructor

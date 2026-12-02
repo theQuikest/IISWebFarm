@@ -19,12 +19,16 @@ Discovered IIS website.
 .NOTES
 Author : theQuikest
 Version : 1.1.0.0
-Last Updated: 2026-12-01
+Last Updated: 2026-12-02
 #>
 
     [CmdletBinding()]
     param (
-        [Parameter(Mandatory)]
+        [Parameter(
+            Mandatory,
+            ValueFromPipeline,
+            ValueFromPipelineByPropertyName
+        )]
         [IISWebsite]
         $Website
     ) #param

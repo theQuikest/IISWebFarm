@@ -4,9 +4,10 @@
 
 # Discovery
 
+. $PSScriptRoot\Classes\IISApplicationPool.ps1
 . $PSScriptRoot\Classes\IISWebsiteBinding.ps1
 . $PSScriptRoot\Classes\IISWebsite.ps1
-. $PSScriptRoot\Classes\IISApplicationPool.ps1
+. $PSScriptRoot\Classes\\IISConfiguration.ps1
 
 # Results
 

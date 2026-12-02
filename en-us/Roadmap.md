@@ -1,8 +1,6 @@
-# IISWebFarm Roadmap
-
-## Completed ✅
-
-### Architecture
+IISWebFarm Roadmap
+Phase 0 - Foundation ✅ COMPLETED
+Module Architecture
 
 ✅ Module structure
 
@@ -22,15 +20,7 @@
 
 ✅ IISWebFarm.psm1
 
-✅ Central exception hierarchy
-
-✅ Central exit code strategy
-
----
-
-### Core Classes
-
-✅ IISWebFarmExitCode
+Exception Framework
 
 ✅ IISWebFarmException
 
@@ -58,15 +48,19 @@
 
 ✅ UnexpectedIISWebFarmException
 
+Core Results
+
 ✅ BaseResult
 
 ✅ ValidationResult
 
 ✅ IISWebFarmRequirementResult
 
----
+✅ ServerValidationResult
 
-### Logging Framework
+✅ ValidationReport
+
+Logging Framework
 
 ✅ Initialize-ExecutionMetadata
 
@@ -78,9 +72,7 @@
 
 ✅ JsonLoggingException
 
----
-
-### Configuration Framework
+Configuration Framework
 
 ✅ Import-IISWebFarmSettings
 
@@ -88,117 +80,19 @@
 
 ✅ Resolve-Checks
 
----
-
-### Discovery Framework
-
-✅ Resolve-WebDeployInstallation
-
-✅ Resolve-IISWebsite
-
-✅ Resolve-WebsiteBinding
-
-✅ Resolve-ApplicationPool
-
----
-
-### Environment Validation
-
-✅ IISWebFarmRequirementResult
+Environment Validation
 
 ✅ Test-ModuleRequirements
 
-✅ Bootstrap failure logging
+✅ Bootstrap logging
 
-✅ WhatIf bootstrap logging support
+✅ Bootstrap exception handling
 
-✅ Bootstrap logging exception handling
-
-✅ Pester tests
-
----
-
-### Validation Framework Tests
-
-#### Exception Framework
-
-✅ Enum uniqueness validation
-
-✅ Inheritance validation
-
-✅ ExitCode validation
-
-✅ Enum type validation
-
-✅ Message validation
-
-✅ InnerException validation
-
-#### Import-IISWebFarmSettings
-
-✅ Valid PSD1 import
-
-✅ Settings path validation
-
-✅ Missing settings file validation
-
-✅ Missing mail settings file validation
-
-✅ Invalid Verify PSD1 validation
-
-✅ Invalid Mail PSD1 validation
-
-✅ ConfigurationImportException validation
-
-✅ ExitCode validation
-
-#### Resolve-Checks
+✅ WhatIf bootstrap logging
 
 ✅ Pester tests
 
-#### Write-JsonLine
-
-✅ Pester tests
-
-#### Test-IISWebFarmSettings
-
-✅ Pester tests
-
-#### Resolve-WebDeployInstallation
-
-✅ Pester tests
-
-#### Test-ModuleRequirements
-
-✅ Pester tests
-
----
-
-### Health Endpoint Architecture
-
-✅ /health endpoint
-
-✅ HTTP-only health check support
-
-✅ HTTPS redirect handling
-
-✅ HSTS isolation
-
-✅ IIS redirect isolation
-
-✅ ASP.NET redirect isolation
-
-✅ HAProxy-proof health validation design
-
-✅ Configurable ProbePath
-
-✅ Configurable TimeoutSeconds
-
-✅ Health validation architecture
-
----
-
-### Documentation
+Documentation
 
 ✅ about_IISWebFarm
 
@@ -218,11 +112,43 @@
 
 ✅ Roadmap.md
 
----
+Phase 1 - Discovery Framework ✅ COMPLETED
+Discovery Classes
 
-## Sprint 1 - Validation Completion 🚧
+✅ IISWebsite
 
-### Health Validation
+✅ IISWebsiteBinding
+
+✅ IISApplicationPool
+
+✅ IISConfiguration
+
+Discovery Functions
+
+✅ Resolve-WebDeployInstallation
+
+✅ Resolve-IISWebsite
+
+✅ Resolve-IISWebsiteBinding
+
+✅ Resolve-IISApplicationPool
+
+✅ Resolve-IISConfiguration
+
+Discovery Architecture
+
+✅ Typed discovery objects
+
+✅ Discovery aggregation layer
+
+✅ Website ↔ Binding association
+
+✅ Website ↔ Application Pool association
+
+✅ Pipeline-compatible object model
+
+Phase 2 - Validation Framework 🚧
+Health Validation
 
 ✅ HealthProbeResult
 
@@ -230,9 +156,7 @@
 
 ✅ Pester tests
 
----
-
-### DNS Validation
+DNS Validation
 
 ✅ DnsBindingResult
 
@@ -240,9 +164,7 @@
 
 ✅ Pester tests
 
----
-
-### HTTPS Validation
+HTTPS Validation
 
 ✅ HttpsBindingResult
 
@@ -252,79 +174,91 @@
 
 ✅ Test-HttpsBinding
 
+✅ SAN validation
+
+✅ Wildcard validation
+
 ✅ Pester tests
 
----
+Website Validation
 
-### Website Validation
+✅ WebsiteValidationResult
 
-✅ WebsiteValidationResuly
+✅ Test-WebsiteConfiguration
 
-⏳ Test-WebsiteConfiguration
+✅ Pipeline support
+
+✅ Integration with IISConfiguration
 
 ⏳ Pester tests
 
----
+Application Pool Validation
 
-### Application Pool Validation
+⏳ ApplicationPoolValidationResult
 
 ⏳ Test-ApplicationPoolConfiguration
 
 ⏳ Pester tests
 
----
+Web Deploy Validation
 
-### Web Deploy Validation
+⏳ WebDeployValidationResult
 
 ⏳ Test-WebDeploy
 
 ⏳ Pester tests
 
----
+Validation Reporting
 
-### Notifications
+⏳ Aggregated validation results
+
+⏳ Server validation summary
+
+⏳ Validation report generation
+
+Phase 3 - Verification Engine 🚧
+Verify-WebFarm
+
+⏳ Validation orchestration
+
+⏳ Server processing
+
+⏳ Check selection
+
+⏳ Result aggregation
+
+⏳ Exit code integration
+
+⏳ Notification hooks
+
+⏳ Pester tests
+
+Notifications
 
 ⏳ Send-Notification
 
 ⏳ Pester tests
 
----
-
-### Public Commands
-
-⏳ Verify-WebFarm
-
-⏳ End-to-end validation workflow
-
-⏳ Aggregated validation reporting
-
----
-
-### Documentation
+Documentation
 
 ⏳ about_IISWebFarmExitCodes
 
 ⏳ about_Verify-WebFarm
 
----
-
-## Sprint 2 - Backup 🚀
-
-### Backup
+Phase 4 - Backup & Recovery 🚀
+Backup
 
 ⏳ BackupResult
 
 ⏳ Backup-WebFarm
 
-⏳ Backup configuration classes
+⏳ Backup validation
+
+⏳ Backup reporting
 
 ⏳ Pester tests
 
----
-
-## Sprint 3 - Restore 🚀
-
-### Restore
+Restore
 
 ⏳ RestoreResult
 
@@ -334,11 +268,8 @@
 
 ⏳ Pester tests
 
----
-
-## Sprint 4 - Synchronization 🚀
-
-### Synchronization
+Phase 5 - Synchronization 🚀
+Synchronization
 
 ⏳ SyncResult
 
@@ -350,114 +281,55 @@
 
 ⏳ Binding synchronization
 
-⏳ Web Deploy integration
+⏳ Web Deploy synchronization
 
 ⏳ Pester tests
 
----
-
-## Sprint 5 - Reporting 🚀
-
-### Reporting
+Phase 6 - Reporting & Operations 🚀
+Reporting
 
 ⏳ HTML reports
 
-⏳ Structured validation reports
-
-⏳ Dashboard integrations
+⏳ Operational dashboards
 
 ⏳ Trend reporting
 
----
+⏳ Historical validation reports
 
-## Future Considerations
-
-⏳ Parallel validation
-
-⏳ Scheduled validation
+Operations
 
 ⏳ Configuration drift detection
 
-⏳ Backup retention management
+⏳ Scheduled validation
+
+⏳ Scheduled reporting
 
 ⏳ Centralized reporting
+
+⏳ Cross-farm comparison
+
+Future Considerations
+
+⏳ Parallel validation
 
 ⏳ CI/CD integration
 
 ⏳ PowerShell 7 compatibility validation
 
-⏳ Cross-farm comparison reporting
-
 ⏳ Additional load balancer integrations
 
----
+⏳ Enterprise dashboard integrations
 
-# Status
+Current Focus
+Phase 2 - Validation Framework
 
-## Sprint 0 (Foundation) ✅ COMPLETED
+Next recommended steps
 
-The foundation of IISWebFarm is complete:
-
-- Architecture
-- Exception Framework
-- Logging Framework
-- Configuration Framework
-- Discovery Framework
-- Environment Validation
-- Documentation
-- Pester Test Infrastructure
-
----
-
-## Current Sprint 🚧
-
-### Sprint 1 - Validation Completion
-
-Primary objective:
-
-Complete all validation functionality required to determine whether an IIS farm is healthy, consistent and ready for synchronization or recovery actions.
-
-Recommended implementation order:
-
-1. HealthProbeResult
-2. Test-HealthProbe
-3. Test-DnsBinding
-4. Test-HttpsBinding
-5. Test-WebsiteConfiguration
-6. Test-ApplicationPoolConfiguration
-7. Test-WebDeploy
-8. Send-Notification
-9. Verify-WebFarm
-
----
-
-# Vision
-
-IISWebFarm is intended to become a complete IIS Web Farm Management Toolkit.
-
-The long-term goal is to provide:
-
-- Validation
-- Backup
-- Restore
-- Synchronization
-- Drift Detection
-- Reporting
-
-for IIS environments hosting the same applications across multiple servers.
-
-Validation is considered a foundational capability used to determine whether synchronization or corrective actions are required.
-
-IISWebFarm uses a layered architecture consisting of:
-
-- Resolve Functions (Discovery)
-- Test Functions (Validation)
-- Backup Functions (Recovery)
-- Restore Functions (Recovery)
-- Sync Functions (Remediation)
-
-Resolve functions provide a reusable inventory and discovery layer used by validation, synchronization, backup and restore operations.
-
-Test functions validate collected data and determine whether remediation or corrective action is required.
-
-The original design target remains a highly available IIS farm consisting of two or more synchronized IIS servers capable of automated validation, recovery and operational maintenance.
+ApplicationPoolValidationResult
+Test-ApplicationPoolConfiguration
+Application Pool Pester tests
+Website Configuration Pester tests
+WebDeployValidationResult
+Test-WebDeploy
+Web Deploy Pester tests
+Verify-WebFarm

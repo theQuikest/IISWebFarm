@@ -13,8 +13,12 @@ class IISWebsite {
 
     [IISWebsiteBinding[]]$Bindings
 
+    # Convert object to string.
+    [string] ToString() {
+        return $this.WebsiteName
+    } #ToString
+    
     # Initialize IIS website.
-
     IISWebsite() {
         $this.Bindings = @()
     } #constructor
