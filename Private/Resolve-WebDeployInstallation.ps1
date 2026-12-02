@@ -23,17 +23,13 @@ Last Updated: 2026-11-26
 #>
 
     [CmdletBinding()]
-
     param (
-
         [Parameter()]
         [string]
         $ComputerName = $env:COMPUTERNAME
-
     ) #param
 
     PROCESS {
-
         $WebDeploy = Invoke-Command `
             -ComputerName $ComputerName `
             -ScriptBlock {
@@ -47,7 +43,6 @@ Last Updated: 2026-11-26
                     'msdeploy.exe'
 
                 [PSCustomObject]@{
-
                     ComputerName = $env:COMPUTERNAME
 
                     Installed = $RegistryKey.Install -eq 1
@@ -62,14 +57,10 @@ Last Updated: 2026-11-26
                         Test-Path `
                             -Path $ExecutablePath
                     )
-
                 } #PSCustomObject
-
             } `
             -ErrorAction Stop
 
         return $WebDeploy
-
     } #PROCESS
-
 } #function Resolve-WebDeployInstallation

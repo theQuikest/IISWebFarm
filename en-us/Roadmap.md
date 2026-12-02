@@ -1,6 +1,8 @@
-IISWebFarm Roadmap
-Phase 0 - Foundation ✅ COMPLETED
-Module Architecture
+# IISWebFarm Roadmap
+
+## Phase 0 - Foundation ✅ COMPLETED
+
+### Module Architecture
 
 ✅ Module structure
 
@@ -20,7 +22,9 @@ Module Architecture
 
 ✅ IISWebFarm.psm1
 
-Exception Framework
+---
+
+### Exception Framework
 
 ✅ IISWebFarmException
 
@@ -48,7 +52,9 @@ Exception Framework
 
 ✅ UnexpectedIISWebFarmException
 
-Core Results
+---
+
+### Core Results
 
 ✅ BaseResult
 
@@ -60,7 +66,9 @@ Core Results
 
 ✅ ValidationReport
 
-Logging Framework
+---
+
+### Logging Framework
 
 ✅ Initialize-ExecutionMetadata
 
@@ -72,7 +80,9 @@ Logging Framework
 
 ✅ JsonLoggingException
 
-Configuration Framework
+---
+
+### Configuration Framework
 
 ✅ Import-IISWebFarmSettings
 
@@ -80,7 +90,9 @@ Configuration Framework
 
 ✅ Resolve-Checks
 
-Environment Validation
+---
+
+### Environment Validation
 
 ✅ Test-ModuleRequirements
 
@@ -92,7 +104,9 @@ Environment Validation
 
 ✅ Pester tests
 
-Documentation
+---
+
+### Documentation
 
 ✅ about_IISWebFarm
 
@@ -112,8 +126,11 @@ Documentation
 
 ✅ Roadmap.md
 
-Phase 1 - Discovery Framework ✅ COMPLETED
-Discovery Classes
+---
+
+## Phase 1 - Discovery Framework ✅ COMPLETED
+
+### Discovery Classes
 
 ✅ IISWebsite
 
@@ -123,7 +140,9 @@ Discovery Classes
 
 ✅ IISConfiguration
 
-Discovery Functions
+---
+
+### Discovery Functions
 
 ✅ Resolve-WebDeployInstallation
 
@@ -135,7 +154,9 @@ Discovery Functions
 
 ✅ Resolve-IISConfiguration
 
-Discovery Architecture
+---
+
+### Discovery Architecture
 
 ✅ Typed discovery objects
 
@@ -147,8 +168,25 @@ Discovery Architecture
 
 ✅ Pipeline-compatible object model
 
-Phase 2 - Validation Framework 🚧
-Health Validation
+---
+
+### Discovery Tests
+
+✅ Resolve-WebDeployInstallation.Tests.ps1
+
+✅ Resolve-IISWebsite.Tests.ps1
+
+✅ Resolve-IISWebsiteBinding.Tests.ps1
+
+✅ Resolve-IISApplicationPool.Tests.ps1
+
+✅ Resolve-IISConfiguration.Tests.ps1
+
+---
+
+## Phase 2 - Validation Framework 🚧
+
+### Health Validation
 
 ✅ HealthProbeResult
 
@@ -156,7 +194,9 @@ Health Validation
 
 ✅ Pester tests
 
-DNS Validation
+---
+
+### DNS Validation
 
 ✅ DnsBindingResult
 
@@ -164,7 +204,9 @@ DNS Validation
 
 ✅ Pester tests
 
-HTTPS Validation
+---
+
+### HTTPS Validation
 
 ✅ HttpsBindingResult
 
@@ -180,7 +222,9 @@ HTTPS Validation
 
 ✅ Pester tests
 
-Website Validation
+---
+
+### Website Validation
 
 ✅ WebsiteValidationResult
 
@@ -190,17 +234,21 @@ Website Validation
 
 ✅ Integration with IISConfiguration
 
-⏳ Pester tests
+✅ Pester tests
 
-Application Pool Validation
+---
 
-⏳ ApplicationPoolValidationResult
+### Application Pool Validation
+
+✅ ApplicationPoolValidationResult
 
 ⏳ Test-ApplicationPoolConfiguration
 
 ⏳ Pester tests
 
-Web Deploy Validation
+---
+
+### Web Deploy Validation
 
 ⏳ WebDeployValidationResult
 
@@ -208,7 +256,9 @@ Web Deploy Validation
 
 ⏳ Pester tests
 
-Validation Reporting
+---
+
+### Validation Reporting
 
 ⏳ Aggregated validation results
 
@@ -216,8 +266,11 @@ Validation Reporting
 
 ⏳ Validation report generation
 
-Phase 3 - Verification Engine 🚧
-Verify-WebFarm
+---
+
+## Phase 3 - Verification Engine 🚧
+
+### Verify-WebFarm
 
 ⏳ Validation orchestration
 
@@ -233,20 +286,27 @@ Verify-WebFarm
 
 ⏳ Pester tests
 
-Notifications
+---
+
+### Notifications
 
 ⏳ Send-Notification
 
 ⏳ Pester tests
 
-Documentation
+---
+
+### Documentation
 
 ⏳ about_IISWebFarmExitCodes
 
 ⏳ about_Verify-WebFarm
 
-Phase 4 - Backup & Recovery 🚀
-Backup
+---
+
+## Phase 4 - Backup & Recovery 🚀
+
+### Backup
 
 ⏳ BackupResult
 
@@ -258,7 +318,9 @@ Backup
 
 ⏳ Pester tests
 
-Restore
+---
+
+### Restore
 
 ⏳ RestoreResult
 
@@ -268,8 +330,11 @@ Restore
 
 ⏳ Pester tests
 
-Phase 5 - Synchronization 🚀
-Synchronization
+---
+
+## Phase 5 - Synchronization 🚀
+
+### Synchronization
 
 ⏳ SyncResult
 
@@ -285,8 +350,11 @@ Synchronization
 
 ⏳ Pester tests
 
-Phase 6 - Reporting & Operations 🚀
-Reporting
+---
+
+## Phase 6 - Reporting & Operations 🚀
+
+### Reporting
 
 ⏳ HTML reports
 
@@ -296,7 +364,9 @@ Reporting
 
 ⏳ Historical validation reports
 
-Operations
+---
+
+### Operations
 
 ⏳ Configuration drift detection
 
@@ -308,7 +378,9 @@ Operations
 
 ⏳ Cross-farm comparison
 
-Future Considerations
+---
+
+## Future Considerations
 
 ⏳ Parallel validation
 
@@ -320,16 +392,82 @@ Future Considerations
 
 ⏳ Enterprise dashboard integrations
 
-Current Focus
-Phase 2 - Validation Framework
+---
 
-Next recommended steps
+# Current Focus
 
-ApplicationPoolValidationResult
-Test-ApplicationPoolConfiguration
-Application Pool Pester tests
-Website Configuration Pester tests
-WebDeployValidationResult
-Test-WebDeploy
-Web Deploy Pester tests
-Verify-WebFarm
+## Phase 2 - Validation Framework
+
+### Next Recommended Steps
+
+1. Test-ApplicationPoolConfiguration
+2. Application Pool Pester tests
+3. WebDeployValidationResult
+4. Test-WebDeploy
+5. Web Deploy Pester tests
+6. Verify-WebFarm
+
+---
+
+# Project Status
+
+## Phase 0 - Foundation
+
+✅ COMPLETED
+
+## Phase 1 - Discovery Framework
+
+✅ COMPLETED
+
+## Phase 2 - Validation Framework
+
+🚧 IN PROGRESS
+
+## Phase 3 - Verification Engine
+
+⏳ NOT STARTED
+
+## Phase 4 - Backup & Recovery
+
+⏳ NOT STARTED
+
+## Phase 5 - Synchronization
+
+⏳ NOT STARTED
+
+## Phase 6 - Reporting & Operations
+
+⏳ NOT STARTED
+
+---
+
+# Vision
+
+IISWebFarm is intended to become a complete IIS Web Farm Management Toolkit.
+
+The long-term goal is to provide:
+
+- Validation
+- Backup
+- Restore
+- Synchronization
+- Drift Detection
+- Reporting
+
+for IIS environments hosting the same applications across multiple servers.
+
+Validation is considered a foundational capability used to determine whether synchronization or corrective actions are required.
+
+IISWebFarm uses a layered architecture consisting of:
+
+- Resolve Functions (Discovery)
+- Test Functions (Validation)
+- Backup Functions (Recovery)
+- Restore Functions (Recovery)
+- Sync Functions (Remediation)
+
+Resolve functions provide a reusable inventory and discovery layer used by validation, synchronization, backup and restore operations.
+
+Test functions validate collected data and determine whether remediation or corrective action is required.
+
+The original design target remains a highly available IIS farm consisting of two or more synchronized IIS servers capable of automated validation, recovery and operational maintenance.
